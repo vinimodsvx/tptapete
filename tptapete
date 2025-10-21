@@ -1,0 +1,85 @@
+local function TpTapete()
+    wait(3)
+    
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "JumpscareGui"
+    screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+    screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    
+    local imageLabel = Instance.new("ImageLabel")
+    imageLabel.Size = UDim2.new(1, 0, 1, 0)
+    imageLabel.Position = UDim2.new(0, 0, 0, 0)
+    imageLabel.BackgroundColor3 = Color3.new(0, 0, 0)
+    imageLabel.Image = "https://cdn.discordapp.com/attachments/1403198960318939188/1429994342185041920/102686779_momo.png"
+    imageLabel.ScaleType = Enum.ScaleType.Fit
+    imageLabel.Parent = screenGui
+    imageLabel.Visible = false
+    
+    local sound = Instance.new("Sound")
+    sound.SoundId = "http://www.roblox.com/asset/?id=9115160982"
+    sound.Volume = 3
+    sound.Parent = game.Workspace
+    
+    local blur = Instance.new("BlurEffect")
+    blur.Size = 0
+    blur.Parent = game.Lighting
+    
+    local redLight = Instance.new("ColorCorrectionEffect")
+    redLight.TintColor = Color3.new(1, 0, 0)
+    redLight.Saturation = 0
+    redLight.Parent = game.Lighting
+    
+    spawn(function()
+        game.Players.LocalPlayer.PlayerGui:SetTopbarTransparency(1)
+        
+        for i = 0, 50, 2 do
+            blur.Size = i
+            redLight.Saturation = i / 10
+            wait(0.01)
+        end
+        
+        sound:Play()
+        imageLabel.Visible = true
+        
+        local camera = game.Workspace.CurrentCamera
+        local originalPosition = camera.CFrame
+        
+        for i = 1, 30 do
+            local offset = Vector3.new(
+                math.random(-8, 8),
+                math.random(-8, 8),
+                math.random(-8, 8)
+            )
+            camera.CFrame = originalPosition * CFrame.new(offset * 0.15)
+            wait(0.02)
+        end
+        
+        for i = 1, 8 do
+            imageLabel.Visible = not imageLabel.Visible
+            wait(0.08)
+        end
+        
+        imageLabel.Visible = true
+        
+        for i = 1, 10 do
+            imageLabel.Size = UDim2.new(1 + i * 0.1, 0, 1 + i * 0.1, 0)
+            imageLabel.Position = UDim2.new(-i * 0.05, 0, -i * 0.05, 0)
+            wait(0.05)
+        end
+        
+        camera.CFrame = originalPosition
+        
+        wait(3)
+        screenGui:Destroy()
+        blur:Destroy()
+        redLight:Destroy()
+        sound:Stop()
+        game.Players.LocalPlayer.PlayerGui:SetTopbarTransparency(0)
+    end)
+    
+    wait(1)
+    game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync("Eu Amo Fazer meia nove")
+    game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync("Alguem topa fazer?")
+end
+
+TpTapete()
